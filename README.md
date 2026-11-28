@@ -1,99 +1,89 @@
 # Discord Moderation Bot
 
-This is a simple yet powerful Discord moderation bot built with Python and the [discord.py](https://discordpy.readthedocs.io/) library. It includes a set of moderation commands and an anti-bad word filter to help manage your server.
+A small moderation bot built with Python and `discord.py`. It provides prefix commands for banning and kicking members, clearing messages, and filtering a configurable list of words.
 
+This is a basic project suitable for learning and small-server experimentation. Review the permissions and moderation rules before deploying it to a live community.
 
 ## Features
 
-- **Ban a member**: Ban a member from the server with an optional reason.
-- **Kick a member**: Kick a member from the server with an optional reason.
-- **Clear messages**: Delete a specified number of messages in a channel.
-- **Bad word filter**: Automatically deletes messages containing predefined bad words.
-- **Custom bad word list**: Update and manage the list of bad words dynamically.
+- Ban a server member with an optional reason.
+- Kick a server member with an optional reason.
+- Delete a specified number of recent messages.
+- Delete messages containing configured filter terms.
+- Replace the filter-term list with the `!setbadwords` command.
+- Display the custom command list with `!moderation_help`.
 
-## Prerequisites
+## Requirements
 
-To run this bot, you'll need:
+- Python 3.11 or newer.
+- A Discord application and bot account.
+- The `discord.py` and `python-dotenv` Python packages.
 
-- Python 3.11+ installed on your system.
-- A [Discord Bot Token](https://discord.com/developers/applications) (saved in a `.env` file).
-- `discord.py` and `python-dotenv` libraries installed.
+## Setup
 
-### Install Dependencies
-
-1. Clone the repository to your local machine:
+1. Clone the repository and enter its directory:
 
    ```bash
    git clone https://github.com/Ahmad-Akram7/discord-moderation-bot.git
    cd discord-moderation-bot
+   ```
 
-    Install the required dependencies:
+2. Install the dependencies:
 
-pip install -r requirements.txt
+   ```bash
+   python -m pip install discord.py python-dotenv
+   ```
 
-Create a .env file in the root directory of the project and add your Discord Bot Token:
+3. Create a `.env` file in the project root:
 
-    DISCORD_TOKEN=your-bot-token
+   ```dotenv
+   DISCORD_TOKEN=your_bot_token
+   ```
 
-Commands
-!ban <@user> [reason]
+   Keep this file private. Do not commit your bot token or share it in screenshots, logs, or issue reports.
 
-Ban a user from the server. Optionally, you can provide a reason for the ban.
+4. In the Discord Developer Portal, enable the **Message Content Intent** and **Server Members Intent** for the bot. The code requests both intents.
 
-Example:
+5. Invite the bot to your server with only the permissions it needs: **Ban Members**, **Kick Members**, **Manage Messages**, and **View Channels / Send Messages**. Its role must be high enough in the server role hierarchy to moderate the intended members.
 
-!ban @User spamming
+6. Start the bot:
 
-!kick <@user> [reason]
+   ```bash
+   python main.py
+   ```
 
-Kick a user from the server. Optionally, you can provide a reason for the kick.
+## Commands
 
-Example:
+| Command | Purpose | Example |
+|---|---|---|
+| `!ban <member> [reason]` | Ban a member | `!ban @Member repeated spam` |
+| `!kick <member> [reason]` | Kick a member | `!kick @Member rule violation` |
+| `!clear <amount>` | Delete recent messages | `!clear 10` |
+| `!setbadwords <word...>` | Replace the in-memory filter list | `!setbadwords term1 term2` |
+| `!moderation_help` | Show the custom moderation command list | `!moderation_help` |
 
-!kick @User inappropriate behavior
+The bot also includes the default `discord.py` help command. The custom help command is named `!moderation_help`.
 
-!clear <number>
+## Current behavior and limitations
 
-Delete a specific number of messages from the current channel.
+- The initial filter list is defined in `main.py`.
+- `!setbadwords` replaces the list in memory. Changes are lost when the process restarts.
+- Filtering uses substring matching against message text. It is not a full word-boundary, language-aware, or context-aware moderation system.
+- The current implementation does not persist moderation settings or maintain an audit database.
+- The bot checks the invoking member's permission for the ban, kick, and clear commands. Configure Discord role permissions carefully and test with a non-administrator account.
+- The project has not been independently security-audited and should not be treated as a complete trust-and-safety platform.
 
-Example:
+## Security
 
-!clear 10
+- Store `DISCORD_TOKEN` only in a local environment file or a secret manager.
+- If a token is exposed, reset it in the Discord Developer Portal immediately.
+- Avoid granting the Administrator permission when narrower permissions are sufficient.
+- Test moderation behavior in a private server before enabling it in a production community.
 
-!setbadwords <word1> <word2> ...
+## Contributing
 
-Set or update the list of bad words to be filtered by the bot.
+Open an issue to describe a bug or proposed change. For code contributions, create a focused branch and submit a pull request with a clear description of the behavior changed and the tests performed.
 
-Example:
+## License
 
-!setbadwords badword1 badword2 badword3
-
-!help
-
-Displays a list of all available commands and how to use them.
-Running the Bot
-
-After setting up the .env file with your bot token, you can start the bot with the following command:
-
-python main.py
-
-Bot Permissions
-
-Ensure your bot has the required permissions to perform its tasks:
-
-    Ban Members: Required to ban users from the server.
-    Kick Members: Required to kick users from the server.
-    Manage Messages: Required to clear messages from the channel.
-    Administrator (optional): Provides full access to all actions, if the bot is having permission issues.
-
-Ensure the bot’s role is placed above other roles in the server's role hierarchy to have the necessary authority to ban, kick, or clear messages from other members.
-Contributing
-
-Feel free to fork this repository, open issues, or create pull requests if you would like to contribute to the bot.
-License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-Thank you for using the Discord Moderation Bot! Happy moderating! 🎉
-
-
+This repository includes an MIT license. See [LICENSE](LICENSE) for the full text.
